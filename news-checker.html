@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News Checker — Verify Before You Share</title>
+  <meta name="description" content="Multi-step fake news verification pipeline. Check any news claim against government sources, trusted media, and verified social accounts.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Page-scoped styles -->
+  <link rel="stylesheet" href="css/news-checker.css">
+</head>
+
+<body class="news-checker-page">
+  <div class="nc-bg-gradient" aria-hidden="true"></div>
+
+  <main class="nc-main">
+    <div class="nc-container">
+
+      <!-- ── Hero ──────────────────────────────────────────── -->
+      <section class="nc-hero">
+        <h1>🔍 News Checker</h1>
+        <p class="tagline">Multi-step verification pipeline — don't share before you verify.</p>
+      </section>
+
+      <!-- Demo mode badge (shown only when no API keys) -->
+      <div id="demo-badge" class="nc-demo-badge hidden">
+        ⚠️ Running in demo mode — no API keys configured
+      </div>
+
+      <!-- ── Input Section ─────────────────────────────────── -->
+      <section class="nc-input-section">
+        <form id="claim-form" class="nc-input-card" autocomplete="off">
+
+          <div class="nc-field">
+            <label class="nc-label" for="claim-input">News Claim</label>
+            <textarea
+              id="claim-input"
+              class="nc-textarea"
+              placeholder="Paste the news headline or claim you want to verify…"
+              rows="4"
+              required
+            ></textarea>
+          </div>
+
+          <div class="nc-field">
+            <label class="nc-label" for="url-input">
+              Source URL <span class="optional">(optional)</span>
+            </label>
+            <input
+              id="url-input"
+              class="nc-input"
+              type="url"
+              placeholder="https://example.com/article"
+            >
+          </div>
+
+          <div class="nc-field">
+            <label class="nc-label" for="image-input">
+              Image URL <span class="optional">(optional — for mismatch flag)</span>
+            </label>
+            <input
+              id="image-input"
+              class="nc-input"
+              type="url"
+              placeholder="https://example.com/image.jpg"
+            >
+          </div>
+
+          <button type="submit" id="verify-btn" class="nc-verify-btn">
+            Verify Now
+          </button>
+        </form>
+      </section>
+
+      <!-- ── Pipeline Section ──────────────────────────────── -->
+      <section id="pipeline-section" class="hidden">
+        <h2 class="pipeline-title">Verification Pipeline</h2>
+
+        <div class="pipeline-steps">
+
+          <!-- Step 0 -->
+          <div class="pipeline-step step--idle" data-step="0">
+            <div class="step-indicator">
+              <span class="step-number">0</span>
+            </div>
+            <div class="step-header">
+              <h3 class="step-name">Pre-processing</h3>
+              <span class="step-status-label">Waiting</span>
+            </div>
+            <div class="step-detail"></div>
+          </div>
+
+          <!-- Step 0.5 -->
+          <div class="pipeline-step step--idle" data-step="0.5">
+            <div class="step-indicator">
+              <span class="step-number">0.5</span>
+            </div>
+            <div class="step-header">
+              <h3 class="step-name">Satire Detection</h3>
+              <span class="step-status-label">Waiting</span>
+            </div>
+            <div class="step-detail"></div>
+          </div>
+
+          <!-- Step 1 -->
+          <div class="pipeline-step step--idle" data-step="1">
+            <div class="step-indicator">
+              <span class="step-number">1</span>
+            </div>
+            <div class="step-header">
+              <h3 class="step-name">Government Source Check</h3>
+              <span class="step-status-label">Waiting</span>
+            </div>
+            <div class="step-detail"></div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="pipeline-step step--idle" data-step="2">
+            <div class="step-indicator">
+              <span class="step-number">2</span>
+            </div>
+            <div class="step-header">
+              <h3 class="step-name">Trusted Media + Contradiction Check</h3>
+              <span class="step-status-label">Waiting</span>
+            </div>
+            <div class="step-detail"></div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="pipeline-step step--idle" data-step="3">
+            <div class="step-indicator">
+              <span class="step-number">3</span>
+            </div>
+            <div class="step-header">
+              <h3 class="step-name">Verified Social Media Check</h3>
+              <span class="step-status-label">Waiting</span>
+            </div>
+            <div class="step-detail"></div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ── Results Section (populated dynamically) ───────── -->
+      <section id="results-section" class="hidden"></section>
+
+    </div>
+  </main>
+
+  <!-- ── Scripts (ES modules) ──────────────────────────────── -->
+  <script type="module" src="js/news/app.js"></script>
+</body>
+</html>
